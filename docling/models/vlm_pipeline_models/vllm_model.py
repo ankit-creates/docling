@@ -2,7 +2,6 @@
 # SPDX-License-Identifier: MIT
 
 import logging
-import sys
 import time
 from collections.abc import Callable, Iterable
 from pathlib import Path
@@ -157,14 +156,9 @@ class VllmVlmModel(BaseVlmPageModel, HuggingFaceModelDownloadMixin):
         try:
             from vllm import LLM, SamplingParams
         except ImportError:
-            if sys.version_info < (3, 14):
-                raise ImportError(
-                    "vllm is not installed. Please install it via `pip install vllm`."
-                )
-            else:
-                raise ImportError(
-                    "vllm is not installed. It is not yet available on Python 3.14."
-                )
+            raise ImportError(
+                "vllm is not installed. Please install it via `pip install vllm`."
+            )
 
         # Device selection
         self.device = decide_device(

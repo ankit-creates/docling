@@ -5,7 +5,6 @@ import json
 import logging
 import shutil
 import subprocess
-import sys
 import tempfile
 from abc import ABC, abstractmethod
 from io import BytesIO
@@ -231,17 +230,11 @@ class _NativeWhisperModel:
             try:
                 import whisper  # type: ignore
             except ImportError:
-                if sys.version_info < (3, 14):
-                    raise ImportError(
-                        "whisper is not installed. Please install it via "
-                        "`pip install openai-whisper` or do "
-                        "`uv sync --extra format-audio`."
-                    )
-                else:
-                    raise ImportError(
-                        "whisper is not installed. Unfortunately its dependencies "
-                        "are not yet available for Python 3.14."
-                    )
+                raise ImportError(
+                    "whisper is not installed. Please install it via "
+                    "`pip install openai-whisper` or do "
+                    "`uv sync --extra format-audio`."
+                )
 
             self.asr_options = asr_options
             self.max_tokens = asr_options.max_new_tokens
